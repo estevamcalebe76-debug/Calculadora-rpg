@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ficha de RPG</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    /* Remove as setinhas padrão de subir/descer dos campos numéricos */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  </style>
+</head>
+<body class="bg-[#e3d2b4] min-h-screen flex items-center justify-center p-4 font-sans select-none">
+
+  <div class="w-full max-w-xl">
+
+    <!-- CABEÇALHO DA TABELA -->
+    <div class="grid grid-cols-5 gap-3 mb-3 text-center font-semibold tracking-wider text-sm sm:text-base">
+      <div></div> <!-- Espaço vazio acima dos atributos -->
+      <div class="bg-[#2b2318] text-[#e3d2b4] py-3 flex items-center justify-center shadow-sm">
+        VALOR
+      </div>
+      
+      <!-- SELETOR DE DADO COM O MESMO VISUAL DO CABEÇALHO -->
+      <div class="relative bg-[#2b2318] text-[#e3d2b4] shadow-sm flex items-center justify-center">
+        <select id="tipo-dado" class="appearance-none bg-transparent text-[#e3d2b4] w-full h-full py-3 text-center font-semibold tracking-wider cursor-pointer focus:outline-none">
+          <option value="20" class="bg-[#2b2318] text-[#e3d2b4]" selected>D20 ▾</option>
+          <option value="4" class="bg-[#2b2318] text-[#e3d2b4]">D4 ▾</option>
+          <option value="6" class="bg-[#2b2318] text-[#e3d2b4]">D6 ▾</option>
+          <option value="8" class="bg-[#2b2318] text-[#e3d2b4]">D8 ▾</option>
+          <option value="10" class="bg-[#2b2318] text-[#e3d2b4]">D10 ▾</option>
+          <option value="12" class="bg-[#2b2318] text-[#e3d2b4]">D12 ▾</option>
+          <option value="100" class="bg-[#2b2318] text-[#e3d2b4]">D100 ▾</option>
+        </select>
+      </div>
+
+      <div class="bg-[#f0dec0] text-[#2b2318] border-2 border-[#2b2318] py-3 flex items-center justify-center shadow-sm">
+        MOD
+      </div>
+      <div class="bg-[#8b1122] text-[#f0dec0] py-3 flex items-center justify-center shadow-sm">
+        TOTAL
+      </div>
+    </div>
+
+    <!-- LINHAS DE ATRIBUTOS -->
+    <div class="space-y-3">
+
+      <!-- FORÇA -->
+      <div class="grid grid-cols-5 gap-3 items-stretch">
+        <div class="bg-[#2b2318] text-[#e3d2b4] py-2 px-1 flex flex-col items-center justify-center text-center shadow-sm">
+          <span class="text-lg sm:text-xl font-bold leading-tight">FOR</span>
+          <span class="text-[9px] sm:text-[10px] tracking-widest opacity-85">FORÇA</span>
+        </div>
+        <input type="number" class="valor bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="dado bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="mod bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <div class="total border-b-4 border-[#8b1122] text-[#8b1122] flex items-center justify-center text-2xl font-extrabold"></div>
+      </div>
+
+      <!-- DESTREZA -->
+      <div class="grid grid-cols-5 gap-3 items-stretch">
+        <div class="bg-[#2b2318] text-[#e3d2b4] py-2 px-1 flex flex-col items-center justify-center text-center shadow-sm">
+          <span class="text-lg sm:text-xl font-bold leading-tight">DES</span>
+          <span class="text-[9px] sm:text-[10px] tracking-widest opacity-85">DESTREZA</span>
+        </div>
+        <input type="number" class="valor bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="dado bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="mod bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <div class="total border-b-4 border-[#8b1122] text-[#8b1122] flex items-center justify-center text-2xl font-extrabold"></div>
+      </div>
+
+      <!-- CONSTITUIÇÃO -->
+      <div class="grid grid-cols-5 gap-3 items-stretch">
+        <div class="bg-[#2b2318] text-[#e3d2b4] py-2 px-1 flex flex-col items-center justify-center text-center shadow-sm">
+          <span class="text-lg sm:text-xl font-bold leading-tight">CON</span>
+          <span class="text-[9px] sm:text-[10px] tracking-widest opacity-85">CONSTITUIÇÃO</span>
+        </div>
+        <input type="number" class="valor bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="dado bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="mod bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <div class="total border-b-4 border-[#8b1122] text-[#8b1122] flex items-center justify-center text-2xl font-extrabold"></div>
+      </div>
+
+      <!-- INTELIGÊNCIA -->
+      <div class="grid grid-cols-5 gap-3 items-stretch">
+        <div class="bg-[#2b2318] text-[#e3d2b4] py-2 px-1 flex flex-col items-center justify-center text-center shadow-sm">
+          <span class="text-lg sm:text-xl font-bold leading-tight">INT</span>
+          <span class="text-[9px] sm:text-[10px] tracking-widest opacity-85">INTELIGÊNCIA</span>
+        </div>
+        <input type="number" class="valor bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="dado bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="mod bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <div class="total border-b-4 border-[#8b1122] text-[#8b1122] flex items-center justify-center text-2xl font-extrabold"></div>
+      </div>
+
+      <!-- SABEDORIA -->
+      <div class="grid grid-cols-5 gap-3 items-stretch">
+        <div class="bg-[#2b2318] text-[#e3d2b4] py-2 px-1 flex flex-col items-center justify-center text-center shadow-sm">
+          <span class="text-lg sm:text-xl font-bold leading-tight">SAB</span>
+          <span class="text-[9px] sm:text-[10px] tracking-widest opacity-85">SABEDORIA</span>
+        </div>
+        <input type="number" class="valor bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="dado bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="mod bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <div class="total border-b-4 border-[#8b1122] text-[#8b1122] flex items-center justify-center text-2xl font-extrabold"></div>
+      </div>
+
+      <!-- CARISMA -->
+      <div class="grid grid-cols-5 gap-3 items-stretch">
+        <div class="bg-[#2b2318] text-[#e3d2b4] py-2 px-1 flex flex-col items-center justify-center text-center shadow-sm">
+          <span class="text-lg sm:text-xl font-bold leading-tight">CAR</span>
+          <span class="text-[9px] sm:text-[10px] tracking-widest opacity-85">CARISMA</span>
+        </div>
+        <input type="number" class="valor bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="dado bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <input type="number" class="mod bg-[#f0dec0] border-2 border-[#2b2318] text-[#2b2318] text-center text-xl font-bold focus:outline-none focus:bg-[#f7ebd4] w-full" />
+        <div class="total border-b-4 border-[#8b1122] text-[#8b1122] flex items-center justify-center text-2xl font-extrabold"></div>
+      </div>
+
+    </div>
+
+    <!-- BOTÕES DE AÇÃO -->
+    <div class="grid grid-cols-3 gap-3 mt-5">
+      <button onclick="calcular()" 
+        class="bg-[#2b2318] hover:bg-[#3d3223] active:translate-y-0.5 text-[#e3d2b4] py-3 px-2 font-medium tracking-wide text-xs sm:text-sm border-b-4 border-[#17120c] transition cursor-pointer">
+        CALCULAR
+      </button>
+      <button onclick="rodarDado()" 
+        class="bg-[#2b2318] hover:bg-[#3d3223] active:translate-y-0.5 text-[#e3d2b4] py-3 px-2 font-medium tracking-wide text-xs sm:text-sm border-b-4 border-[#17120c] transition cursor-pointer">
+        RODAR DADO
+      </button>
+      <button onclick="resetar()" 
+        class="bg-[#2b2318] hover:bg-[#3d3223] active:translate-y-0.5 text-[#e3d2b4] py-3 px-2 font-medium tracking-wide text-xs sm:text-sm border-b-4 border-[#17120c] transition cursor-pointer">
+        RESETAR
+      </button>
+    </div>
+
+  </div>
+
+  <!-- CONEXÃO COM O JAVASCRIPT SEPARADO -->
+  <script src="script.js"></script>
+</body>
+</html>
